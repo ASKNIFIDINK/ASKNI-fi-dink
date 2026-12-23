@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASKNI-fi-dink</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; }
+    input { flex: 1; padding: 10px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; }
+    pre { background: #f4f4f4; padding: 14px; border-radius: 8px; white-space: pre-wrap; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h2>ASKNI-fi-dink</h2>
+  <form id="f">
+    <input id="q" placeholder="اكتب سؤالك..." required />
+    <button type="submit">إرسال</button>
+  </form>
+  <pre id="out">النتيجة ستظهر هنا...</pre>
+  <script>
+    const f = document.getElementById("f");
+    const q = document.getElementById("q");
+    const out = document.getElementById("out");
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      out.textContent = "جاري الإرسال...";
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: q.value })
+        });
+        const data = await res.json();
+        out.textContent = data.reply  data.error  JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = "خطأ في الاتصال: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
